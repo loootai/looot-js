@@ -1,5 +1,5 @@
-// Request and response types for the looot REST API, written from the public OpenAPI
-// (https://api.looot.ai/openapi.json) and the agent guide (https://api.looot.ai/llms-full.txt).
+// Request and response types for the looot REST API, written from the API reference
+// (https://docs.looot.ai/reference) and the agent guide (https://api.looot.ai/llms-full.txt).
 // Response objects stay open (`[key: string]: unknown`) because the gateway adds fields over time.
 
 /** How providers are ordered inside a job. */
