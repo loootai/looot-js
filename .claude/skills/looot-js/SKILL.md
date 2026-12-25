@@ -28,7 +28,7 @@ no enums, no namespaces, no parameter properties.
 
 ## Adding a method
 
-1. Find the route in `https://api.looot.ai/openapi.json` and its wording in `llms-full.txt`.
+1. Find the route in `https://docs.looot.ai/reference` and its wording in `llms-full.txt`.
 2. Add request and response types to `src/types.ts`. Type only fields the public docs name.
 3. Add the method with a one-line JSDoc that says token and cost.
 4. Add an offline test with the fake fetch. Add a live test only for a free route.
@@ -40,7 +40,7 @@ no enums, no namespaces, no parameter properties.
 
 ## Public looot surface this repo may use
 
-`https://api.looot.ai/openapi.json`, `/llms.txt`, `/llms-full.txt`, `/catalog/*.md`, the REST
+`https://docs.looot.ai/reference`, `https://api.looot.ai/llms.txt`, `/llms-full.txt`, `/catalog/*.md`, the REST
 routes under `https://api.looot.ai/v1/`, and `https://looot.ai/docs`.
 
 ## Never

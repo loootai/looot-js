@@ -53,7 +53,7 @@ export class LoootError extends Error {
 export interface RunJobParams extends Omit<RunParams, "endpointId"> {
   /** A job id from the catalog overview, e.g. people.email.verify. */
   job: string;
-  /** Provider order inside the job. Sets fallback.prefer, which turns fallback on. */
+  /** Provider order inside the job. Sets fallback.prefer, which turns fallback on unless `fallback` is false. */
   prefer?: Prefer;
 }
 
@@ -126,7 +126,9 @@ export class Looot {
     const { job, prefer, fallback, ...rest } = params;
     let fb: boolean | FallbackOptions | undefined = fallback;
     if (prefer) {
-      fb = typeof fallback === "object" ? { ...fallback, prefer } : { prefer };
+      if (typeof fallback === "object") fb = { ...fallback, prefer };
+      else if (fallback === false) fb = { enabled: false, prefer };
+      else fb = { prefer };
     }
     return this.run({ ...rest, endpointId: `job:${job}`, ...(fb === undefined ? {} : { fallback: fb }) });
   }

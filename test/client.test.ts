@@ -70,6 +70,18 @@ test("runJob posts job:<id>, puts wait in the query and prefer in fallback", asy
   });
 });
 
+test("runJob with prefer and fallback false keeps fallback off", async () => {
+  const { fn, calls } = fakeFetch(201, { runId: "run_1", status: "queued" });
+  await new Looot({ token: "t", fetch: fn }).runJob({
+    job: "people.email.verify",
+    input: { email: "jane.doe@example.com" },
+    prefer: "cheapest",
+    fallback: false,
+    idempotencyKey: "k1",
+  });
+  assert.deepEqual((calls[0]!.body as { fallback: unknown }).fallback, { enabled: false, prefer: "cheapest" });
+});
+
 test("run keeps an explicit fallback object and generates an idempotency key", async () => {
   const { fn, calls } = fakeFetch(201, { runId: "run_2", status: "queued" });
   await new Looot({ token: "t", fetch: fn }).run({
